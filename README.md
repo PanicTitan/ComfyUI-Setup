@@ -68,7 +68,23 @@ appendWindowsPath = false
 
 **To save and exit:** Press `Ctrl+X`, then type `y`, then press `Enter`.
 
-**2. Update System Packages**
+
+**2. Restart WSL to Apply Settings**
+The new config file require a full restart of WSL to take effect.
+
+1.  **Exit from Ubuntu terminal**
+```bash
+exit
+``` 
+2.  **After exiting you run this on cmd (terminal) to stop WSL**
+```bash
+wsl --shutdown
+```
+3.  **Then open WSL again**
+```bash
+wsl
+```
+**3. Update System Packages**
 ```bash
 sudo apt-get update && sudo apt-get upgrade -y
 ```
@@ -341,4 +357,5 @@ Use this if you want to completely wipe your Linux environment and start over.
 *Only do this if you never want to use WSL again.*
 1.  Open **Turn Windows features on or off**.
 2.  Uncheck **Windows Subsystem for Linux** and **Virtual Machine Platform**.
+
 3.  Restart your PC.
