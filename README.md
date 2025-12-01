@@ -302,26 +302,48 @@ In the Ubuntu terminal:
 sudo docker start colab_local
 ```
 
-### 3. Get the URL
-Get the token URL (port 9000) to paste into Google Colab.
+### 3. Get the Colab Connection URL
+Run this to see the logs and copy the token URL (port 9000) for Google Colab.
 ```bash
 sudo docker logs --since=3m colab_local
 ```
+*(Copy the `http://127.0.0.1:9000/?token=...` link and paste it into Colab)*
 
 ### 4. Enter the Container (Optional)
-If you want to run ComfyUI via terminal instead of the Notebook:
+*Only do this if you want to run ComfyUI manually via terminal instead of using the Colab Notebook cells.*
+
+**1. Access the container shell:**
 ```bash
 sudo docker exec -it colab_local /bin/bash
+```
+
+**2. Navigate and start ComfyUI:**
+```bash
 cd /content/ComfyUI
 python main.py --listen 0.0.0.0
 ```
 
 ### 5. Stop Everything
-1.  **Stop the process:** `Ctrl + C`
-2.  **Exit Container:** `exit`
-3.  **Stop Docker:** `sudo docker stop colab_local`
-4.  **Exit Ubuntu:** `exit`
-5.  **Shutdown WSL:** `wsl --shutdown`
+**If you are running ComfyUI in the terminal (Step 4):**
+1.  Press `Ctrl + C` to stop the ComfyUI.
+2.  Exit the container shell:
+    ```bash
+    exit
+    ```
+
+**To shut down docker and wsl:**
+1.  **Stop the container**:
+    ```bash
+    sudo docker stop colab_local
+    ```
+2.  **Exit Ubuntu**:
+    ```bash
+    exit
+    ```
+3.  **Shutdown WSL**:
+    ```cmd
+    wsl --shutdown
+    ```
 
 ---
 
@@ -359,3 +381,4 @@ Use this if you want to completely wipe your Linux environment and start over.
 2.  Uncheck **Windows Subsystem for Linux** and **Virtual Machine Platform**.
 
 3.  Restart your PC.
+
