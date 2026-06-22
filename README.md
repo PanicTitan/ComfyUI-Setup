@@ -16,7 +16,10 @@ We do this first to ensure the new installation respects your RAM limits immedia
 2. Create a file named `.wslconfig` (ensure the file extension is not `.txt`).
 3. Paste the following configuration:
 ```ini
+# https://learn.microsoft.com/en-us/windows/wsl/wsl-config
+
 [wsl2]
+# MaxCrashDumpCount=-1 
 memory=12GB
 processors=4
 # swap=8GB
