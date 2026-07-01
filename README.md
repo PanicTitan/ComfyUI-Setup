@@ -19,10 +19,11 @@ We do this first to ensure the new installation respects your RAM limits immedia
 # https://learn.microsoft.com/en-us/windows/wsl/wsl-config
 
 [wsl2]
-# MaxCrashDumpCount=-1 
+# MaxCrashDumpCount=-1 # disable crash log files that can take alot of space
 memory=12GB
-processors=4
-# swap=8GB
+processors=4 
+# guiApplications=false # disables Wayland and can save some RAM/VRAM
+# swap=8GB # can be set to 0 to prevent HD/SSD swap but can crash depending on what you will run
 
 [experimental]
 sparseVhd=true
